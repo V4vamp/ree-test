@@ -1,36 +1,184 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Transactions Display
 
-## Getting Started
+A responsive, paginated transactions dashboard built with **Next.js**, **TypeScript**, and **Tailwind CSS**.
+The application displays a list of transactions with filtering, pagination, and currency formatting, optimized for both desktop and mobile views.
 
-First, run the development server:
+**Live Demo:** [https://ree-test.vercel.app](https://ree-test.vercel.app)
+**GitHub Repository:** [https://github.com/V4vamp/ree-test](https://github.com/V4vamp/ree-test)
+
+---
+
+## Features
+
+* 📄 **Paginated Transactions List**
+* 🔍 **Filter by Transaction Status** (All, Success, Pending, Failed)
+* 💰 **Naira (₦) Currency Formatting**
+* 📱 **Fully Responsive UI**
+
+  * Table view for large screens
+  * Card-based layout for mobile
+* 🎨 **Clean, minimal TailwindCSS styling**
+* ⚡ **Optimized rendering using React hooks**
+
+---
+
+## Tech Stack
+
+* **Next.js** – Application framework
+* **TypeScript** – Type safety & better DX
+* **Tailwind CSS** – Utility-first styling
+* **React Hooks** – `useState`, `useMemo`
+* **Vercel** – Deployment & hosting
+
+---
+
+## 📁 Project Structure (Simplified)
+
+```txt
+src/
+│── app/
+│   └── page.tsx        # Transactions page
+│
+│── components/
+│   └── pagination.tsx  # Reusable pagination component
+│
+│── data/
+│   └── mockData.ts     # Mock transaction data & types
+│
+```
+
+---
+
+## 🚀 Getting Started Locally
+
+### 1️⃣ Clone the repository
+
+```bash
+git clone https://github.com/V4vamp/ree-test.git
+cd ree-test
+```
+
+### 2️⃣ Install dependencies
+
+```bash
+npm install
+```
+
+### 3️⃣ Run the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open 👉 `http://localhost:3000`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 📊 How the Transactions Page Works
 
-## Learn More
+### 🔹 Data Handling
 
-To learn more about Next.js, take a look at the following resources:
+* Transactions are loaded from a **mock data file**
+* Each transaction includes:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+  * `transactionId`
+  * `amount`
+  * `status`
+  * `date`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### 🔹 Filtering
 
-## Deploy on Vercel
+* Users can filter transactions by status:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+  * All
+  * Success
+  * Pending
+  * Failed
+* Filtering is optimized using `useMemo` to avoid unnecessary recalculations.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### 🔹 Pagination
+
+* Pagination is handled client-side.
+* Users can navigate through pages using a reusable `Pagination` component.
+* Page state resets automatically when a new filter is applied.
+
+### 🔹 Currency Formatting
+
+* Amounts are formatted using the **Intl API**:
+
+```ts
+Intl.NumberFormat("en-NG", {
+  style: "currency",
+  currency: "NGN",
+});
+```
+
+* Ensures correct ₦ formatting and localization.
+
+### 🔹 Responsive Design
+
+* **Desktop:** Structured table layout
+* **Mobile:** Card-based layout for better readability
+* Tailwind utility classes handle all responsiveness.
+
+---
+
+## 🤔 Why Next.js Instead of Plain React?
+
+Although this project could work with a standard React setup, **Next.js was intentionally chosen** for the following reasons:
+
+* ⚡ **Built-in performance optimizations**
+* 🧠 **Clear routing structure** without extra libraries
+* 🔒 **Scalable architecture** for future features like authentication or server data
+* 🚀 **Seamless Vercel deployment**
+* 🧩 Ability to easily introduce:
+
+  * Server Components
+  * API routes
+  * SEO optimizations
+  * Static or dynamic rendering strategies
+
+Choosing Next.js keeps the project **future-ready**, even as requirements grow.
+
+---
+
+## Future Improvements & Features
+
+Here are some planned and possible enhancements:
+
+### Functionality
+
+* Search by Transaction ID
+* Date range filtering
+* Sorting (by amount or date)
+* Server-side pagination
+* Real API integration
+
+### UI/UX
+
+* Skeleton loaders
+* Empty & error states
+* Dark mode support
+* Animations with Framer Motion
+
+### Quality & Performance
+
+* Unit and integration tests
+* Accessibility improvements (ARIA)
+* Performance profiling
+
+### Advanced Features
+
+* Authentication & user roles
+* Export transactions (CSV / PDF)
+* Admin dashboard analytics
+
+---
+
+## 👤 Author
+
+**Muhammad Mukhtar**
+Frontend-focused Full Stack Engineer
+Passionate about building clean, scalable, and user-friendly interfaces.
+
+---
